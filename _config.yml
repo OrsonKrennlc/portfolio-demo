@@ -1,0 +1,12 @@
+# The production entry points below use Vite's self-contained build.
+exclude:
+  - pocket-pack/index.html
+  - pocket-pack/src
+  - pocket-pack/node_modules
+  - pocket-pack/package.json
+  - pocket-pack/package-lock.json
+  - pocket-pack/shot.mjs
+  - pocket-pack/verify.mjs
+  - pocket-pack/subset.py
+  - pocket-pack/vite.config.js
+  - pocket-pack/README.md
