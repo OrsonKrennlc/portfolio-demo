@@ -1,0 +1,862 @@
+main {
+  background: radial-gradient(ellipse at 51% 32%, #fdfbff 0%, #f1ecfd 56%, #e3dafa 100%);
+}
+.terrain {
+  color: #7855cf38;
+  mask-image: linear-gradient(110deg, #0006, #000 17%, transparent 46%, transparent 54%, #000 86%, #0005);
+}
+.brand,
+aside {
+  color: #332562;
+}
+.brand {
+  gap: 8px;
+  font-size: 28px;
+}
+.brand svg {
+  color: var(--primary);
+}
+.brand span {
+  font-size: 14px;
+  line-height: 25px;
+  height: 25px;
+  padding: 0 8px;
+  letter-spacing: -0.45px;
+  background: var(--primary-container);
+  color: #5c3db7;
+  border-radius: 8px;
+  font-weight: 755;
+  margin: 2px 0 0 -1px;
+}
+.device {
+  box-shadow:
+    inset 0 0 0 1px #312e39,
+    inset 0 0 0 2px #97929d,
+    inset 0 0 0 3.4px #3e3944,
+    inset 0 0 0 4.4px #050609,
+    0 3px 4px #251c4954,
+    0 15px 22px -10px #21123c45,
+    0 37px 65px -14px #27155353;
+}
+.btn {
+  font-weight: 630;
+}
+.btn.tonal,
+.chips button.active,
+.row[aria-pressed='true'] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.row > .mi,
+.textBtn:not(.danger) {
+  color: var(--primary);
+}
+.row > .mi + small,
+.row b + small:last-child:not(.text small) {
+  margin-left: auto;
+}
+.row:has(.text) {
+  justify-content: flex-start;
+}
+.sheetTitle h2 {
+  overflow-wrap: anywhere;
+}
+.scrim {
+  background: #130f236e;
+}
+.toast {
+  background: #2e263f;
+  z-index: 7;
+}
+nav {
+  background: #f1edf9;
+  min-height: 87px;
+  border: 0;
+  padding-top: 11px;
+}
+nav button {
+  color: #575260;
+}
+nav button[aria-current] {
+  color: #30234b;
+}
+nav button[aria-current] .navicon {
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+}
+.status {
+  z-index: 2;
+}
+.screen:has(.tab0) .status {
+  position: absolute;
+  inset: 0 0 auto;
+  color: white;
+}
+.tab0 {
+  overflow: hidden;
+}
+.explorer {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+.finder {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #1b1b17;
+}
+.garden {
+  position: absolute;
+  top: -176px;
+  left: -55px;
+  width: 520px;
+  pointer-events: none;
+}
+.finder video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0a0719a3, #0905120e 30%, transparent 73%, #120d2170 89%, #11081fcb);
+  pointer-events: none;
+}
+.hud,
+.readout {
+  position: absolute;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  top: 49px;
+  left: 19px;
+  right: 19px;
+  z-index: 2;
+}
+.hud button,
+.readout button,
+.meter,
+.compare,
+.preview .expLine,
+.missionCard span {
+  background: #211e28ab;
+  color: white;
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 0 0 1px #ffffff25;
+}
+.model {
+  margin-right: auto;
+  border-radius: 40px;
+  height: 48px;
+  padding: 0 13px 0 16px;
+  font-size: 16px;
+  gap: 9px;
+  font-weight: 610;
+}
+.model .mi {
+  font-size: 21px;
+}
+.circle.progressButton,
+.hud .progressButton {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  box-shadow: none;
+}
+.readout {
+  top: auto;
+  bottom: 46px;
+  justify-content: space-between;
+}
+.readout button:first-child {
+  border-radius: 32px;
+}
+.expLine {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-radius: 36px;
+  height: 36px;
+  padding: 0 3px;
+  font-size: 14px;
+}
+.expLine b {
+  padding: 0 12px;
+  line-height: 1;
+  font-weight: 540;
+}
+.expLine b + b {
+  border-left: 1px solid #ffffff6b;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  animation: fade 0.24s;
+}
+.overlay svg {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 1px 2px #17112169);
+  pointer-events: none;
+}
+.hot {
+  height: 36px;
+  position: absolute;
+  z-index: 1;
+  padding: 0 14px;
+  border-radius: 23px;
+  background: #fffdff;
+  color: #231e2c;
+  font-weight: 645;
+  letter-spacing: -0.2px;
+  box-shadow: 0 2px 9px #0003;
+  font-size: 14px;
+}
+.hot:after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.hot.lit {
+  background: var(--ar-highlight);
+  color: var(--on-ar-highlight);
+  border-radius: 11px;
+  box-shadow: 0 0 0 2px #242e0cbd, 0 3px 10px #0003;
+}
+.pin,
+.placer em {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.pin span {
+  width: 22px;
+  height: 22px;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid white;
+  background: #21172673;
+  box-shadow: 0 2px 6px #0004;
+}
+.pin span:after {
+  content: '';
+  display: block;
+  height: 9px;
+  width: 9px;
+  background: white;
+  border-radius: 50%;
+}
+.pin.lit span {
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ar-highlight);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--ar-highlight) 30%, transparent);
+  animation: ripple 2.4s ease-in-out infinite;
+}
+.pin.lit span:after {
+  background: var(--ar-highlight);
+  width: 12px;
+  height: 12px;
+}
+@keyframes ripple {
+  50% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--ar-highlight) 9%, transparent);
+  }
+}
+.placer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  align-items: flex-start;
+  padding-top: 135px;
+}
+.placer b {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.placer b,
+.placer em {
+  padding: 13px;
+  border-radius: 30px;
+  font-style: normal;
+}
+.placer em {
+  display: grid;
+  place-items: center;
+  background: var(--ar-highlight);
+  color: var(--on-ar-highlight);
+  pointer-events: none;
+}
+.lesson {
+  background: var(--surface);
+  border-radius: 35px 35px 0 0;
+  position: relative;
+  margin-top: -30px;
+  padding: 22px 22px 20px;
+  flex: none;
+}
+.lessonHeader,
+.adjust,
+.capture {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lesson h1 {
+  font-size: 29px;
+  letter-spacing: -0.84px;
+}
+.flower,
+.sticker,
+.awardGrid div {
+  display: grid;
+  place-items: center;
+  background: var(--primary-container);
+  color: var(--primary);
+  width: 48px;
+  height: 48px;
+  flex: none;
+  clip-path: polygon(
+    50% 0,
+    60% 6%,
+    72% 3%,
+    80% 13%,
+    92% 17%,
+    94% 30%,
+    100% 40%,
+    96% 51%,
+    99% 64%,
+    89% 73%,
+    86% 85%,
+    73% 88%,
+    64% 98%,
+    51% 95%,
+    40% 100%,
+    30% 93%,
+    16% 91%,
+    12% 78%,
+    3% 71%,
+    5% 57%,
+    0 46%,
+    7% 35%,
+    7% 22%,
+    19% 17%,
+    26% 6%,
+    39% 7%
+  );
+}
+.flower .mi {
+  font-size: 28px;
+}
+.pagination {
+  gap: 5px;
+  margin-left: auto;
+  height: 44px;
+}
+.pagination i {
+  background: #d8d0e5;
+  border-radius: 10px;
+  width: 7px;
+  height: 7px;
+  transition: width 0.35s;
+}
+.pagination .active {
+  width: 21px;
+  background: var(--primary);
+}
+.lesson p {
+  font-size: 16px;
+  line-height: 1.4;
+  min-height: 45px;
+  margin: 11px 0 19px;
+  letter-spacing: -0.09px;
+  font-weight: 450;
+}
+.lesson .actions {
+  gap: 10px;
+}
+.lesson .btn {
+  min-height: 54px;
+  white-space: nowrap;
+}
+.lesson .btn.tonal {
+  border-radius: 19px;
+}
+.banner {
+  width: 100%;
+  height: 163px;
+  object-fit: cover;
+  border-radius: 24px;
+  margin-bottom: 12px;
+  object-position: center 49%;
+}
+.scanBox {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  isolation: isolate;
+}
+.scanBox img {
+  width: 100%;
+  display: block;
+}
+.brackets {
+  position: absolute;
+  inset: 28% 10% 20%;
+  border: 3px solid var(--ar-highlight);
+  border-radius: 25px;
+  mask:
+    conic-gradient(from 90deg at 40px 40px, transparent 25%, #000 0) top left/51% 51%,
+    conic-gradient(from 180deg at calc(100% - 40px) 40px, transparent 25%, #000 0) top right/51% 51%,
+    conic-gradient(from 270deg at calc(100% - 40px) calc(100% - 40px), transparent 25%, #000 0) bottom
+      right/51% 51%,
+    conic-gradient(from 0deg at 40px calc(100% - 40px), transparent 25%, #000 0) bottom left/51% 51%;
+  mask-repeat: no-repeat;
+}
+.scanBox b {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  border-radius: 24px;
+  padding: 9px 15px;
+  background: #221e28b5;
+  color: white;
+  font-size: 14px;
+}
+.anchor {
+  position: absolute;
+  translate: -50% -50%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.anchor > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid white;
+  background: var(--primary);
+  box-shadow: 0 2px 10px #0003;
+  color: var(--on-primary);
+  border-radius: 50%;
+}
+.anchor[aria-pressed='true'] > span {
+  background: var(--success);
+  color: var(--on-success);
+}
+.mentor {
+  display: block;
+}
+.sticker {
+  margin: 15px auto;
+  width: 116px;
+  height: 116px;
+  background: var(--primary);
+  color: var(--on-primary);
+  animation: up 0.4s;
+}
+.sticker .mi {
+  font-size: 58px;
+}
+.awardGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px 7px;
+  margin: 15px 0 23px;
+}
+.awardGrid div {
+  width: 78px;
+  height: 78px;
+  background: #ede9f3;
+  color: #817b8b;
+}
+.awardGrid div .mi {
+  font-size: 36px;
+}
+.awardGrid .got {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.awardGrid .got:nth-child(n + 5) {
+  background: #d2bfff;
+  color: var(--on-primary-container);
+}
+.segment,
+.exposure {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 14px;
+}
+.segment button,
+.exposure button {
+  flex: 1;
+  background: var(--surface-container);
+  border-radius: 7px;
+  color: #453e56;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 590;
+}
+.segment button:first-child,
+.exposure button:first-child {
+  border-radius: 24px 7px 7px 24px;
+}
+.segment button:last-child,
+.exposure button:last-child {
+  border-radius: 7px 24px 24px 7px;
+}
+.segment button[aria-pressed='true'],
+.exposure button[aria-pressed='true'] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: 23px;
+}
+.exposure button {
+  flex-direction: column;
+  min-height: 72px;
+  gap: 3px;
+  font-size: 19px;
+}
+.preview {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #15112c;
+  height: 344px;
+  border-radius: 31px;
+  margin-bottom: 14px;
+}
+.optics,
+.optics img,
+.grain,
+.missionCard img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.optics img {
+  object-position: 50% 55%;
+}
+.scene3 img {
+  object-position: center 71%;
+}
+.scene0 .subject {
+  mask-image:
+    radial-gradient(ellipse 15% 22% at 53% 29%, black 76%, transparent 99%),
+    radial-gradient(ellipse 29% 61% at 54% 88%, black 75%, transparent 98%);
+}
+.scene3 .subject {
+  mask-image: linear-gradient(transparent 51%, #000 67%);
+}
+.scene1 .subject,
+.scene2 .subject {
+  mask-image: linear-gradient(transparent 5%, black 46%);
+}
+.grain {
+  background-size: 141px;
+  mix-blend-mode: hard-light;
+}
+.meter,
+.compare,
+.preview .expLine {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 9px 15px;
+  font-weight: 640;
+  border-radius: 20px;
+  font-size: 14px;
+}
+.compare {
+  right: 14px;
+  left: auto;
+  gap: 6px;
+}
+.compare .mi {
+  font-size: 18px;
+}
+.preview .expLine {
+  top: auto;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 2px;
+  white-space: nowrap;
+}
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+}
+.slider button {
+  width: 43px;
+  height: 43px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--surface-container);
+}
+.slider input {
+  flex: 1;
+  appearance: none;
+  height: 16px;
+  border-radius: 30px;
+  background: linear-gradient(to right, var(--primary) var(--range), var(--primary-container) var(--range));
+  cursor: pointer;
+  outline-offset: 9px;
+}
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 9px;
+  height: 36px;
+  background: #4c25a9;
+  box-shadow: 0 0 0 4px var(--surface);
+  border-radius: 6px;
+}
+.tip {
+  background: #ece5fb;
+  color: #463561;
+  padding: 13px 14px;
+  border-radius: 20px;
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.42;
+  min-height: 63px;
+  align-items: center;
+}
+.tip.warning {
+  background: #ffddcb;
+  color: #963800;
+}
+.missionCard {
+  height: 191px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: 30px;
+  align-items: end;
+  color: white;
+  margin-bottom: 12px;
+}
+.missionCard:before {
+  content: '';
+  position: absolute;
+  background: linear-gradient(transparent 12%, #110921bc);
+  inset: 0;
+  z-index: -1;
+}
+.missionCard img {
+  z-index: -2;
+  object-position: 50% 32%;
+}
+.missionCard span {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px 11px;
+  align-items: center;
+  border-radius: 22px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.missionCard span .mi {
+  font-size: 16px;
+}
+.missionCard h2 {
+  font-size: 26px;
+}
+.missionCard > .mi {
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+  padding: 12px;
+  border-radius: 19px;
+}
+.mission .preview {
+  height: 383px;
+}
+.target {
+  position: absolute;
+  width: 76px;
+  height: 52px;
+  border-radius: 12px;
+  border: 2px solid white;
+  translate: -50% -50%;
+  box-shadow: 0 0 1px 1px #2225;
+}
+.target.locked {
+  color: var(--success-container);
+  border-color: currentColor;
+  box-shadow: 0 0 0 1px var(--on-success-container), inset 0 0 0 1px var(--on-success-container);
+}
+.target .mi {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  background: var(--on-success-container);
+  border-radius: 50%;
+}
+.adjust,
+.capture {
+  justify-content: space-between;
+  margin: 17px 4px 5px;
+}
+.adjust b:last-child {
+  color: var(--primary);
+}
+.capture button {
+  background: var(--surface-container);
+  border-radius: 28px;
+  width: 95px;
+  height: 47px;
+}
+.capture .release {
+  background: var(--primary);
+  border: 5px solid var(--surface);
+  outline: 3px solid var(--primary);
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+}
+.win {
+  text-align: center;
+}
+.win .sticker {
+  width: 88px;
+  height: 88px;
+}
+@media (max-width: 910px) {
+  .brand {
+    font-size: 0;
+  }
+  .brand span {
+    display: none;
+  }
+}
+.tab1 .preview {
+  height: 292px;
+}
+.tab1 .tip,
+.mission .tip {
+  min-height: 64px;
+}
+.tab1 header {
+  min-height: 70px;
+}
+.missionCard {
+  height: 185px;
+}
+.mission .preview {
+  height: 372px;
+}
+.careHero {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+}
+.careHero img {
+  display: block;
+  width: 100%;
+  height: 198px;
+  object-fit: cover;
+}
+.careHero .model {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #ffffffd9;
+  font-size: 14px;
+  height: 39px;
+}
+.care .row {
+  min-height: 67px;
+}
+.care .tip {
+  min-height: 54px;
+}
+.care .row[aria-pressed='true'],
+.missionCard .success,
+.tip.success {
+  background: var(--success-container);
+  color: var(--on-success-container);
+}
+.care .row[aria-pressed='true'] > .mi {
+  color: var(--success);
+}
+.tracking {
+  position: absolute;
+  top: 102px;
+  left: 20px;
+  padding: 7px 12px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: 20px;
+  font-size: 13px;
+}
+.scanBox.step0:after {
+  position: absolute;
+  content: '';
+  background: var(--ar-highlight);
+  height: 2px;
+  box-shadow: 0 0 16px 3px var(--ar-highlight);
+  width: 77%;
+  left: 11.5%;
+  top: 30%;
+  animation: laser 2.2s ease-in-out alternate infinite;
+}
+@keyframes laser {
+  to {
+    top: 78%;
+  }
+}
+.careHero img {
+  height: 184px;
+}
+.care .tip {
+  min-height: 48px;
+}
+.care .actions {
+  margin-top: 12px;
+}
+.care .row {
+  padding: 10px 16px;
+}
+.missionCard:focus-visible,
+.finder button:focus-visible,
+.anchor:focus-visible,
+.target:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px white;
+}
+.win .preview {
+  height: 305px;
+}
+.mission .preview.scene0 .subject {
+  mask-image:
+    radial-gradient(ellipse 15% 22% at 53% 29%, black 76%, transparent 99%),
+    radial-gradient(ellipse 29% 61% at 54% 88%, black 75%, transparent 98%);
+}
+.tab1 .preview.scene0 img {
+  object-position: center 41%;
+}
+.tab1 .preview.scene3 .subject {
+  mask-image: linear-gradient(transparent 44%, black 61%);
+}
+.slider input:focus-visible {
+  outline: 2px solid var(--primary);
+}
