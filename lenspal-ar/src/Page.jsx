@@ -1,4 +1,5 @@
 import React from 'react'
+import brandIcon from './favicon.svg?inline'
 export const Icon = ({ name, fill = false }) => (
   <i className={'mi' + (fill ? ' fill' : '')} aria-hidden="true">
     {name}
@@ -9,20 +10,6 @@ export const Circle = ({ name, title, click, cls = '' }) => (
     <Icon name={name} />
   </button>
 )
-export function Mark() {
-  return (
-    <svg width="46" height="46" viewBox="-25 -25 50 50" fill="currentColor" aria-hidden="true">
-      {Array.from({ length: 8 }, (_, i) => (
-        <path
-          key={i}
-          transform={'rotate(' + i * 45 + ')'}
-          d="M-6.5 -7.5L-16 -17 Q-2 -29 9 -21L-2.5 -7.5Z"
-        />
-      ))}
-      <circle r="4.6" />
-    </svg>
-  )
-}
 const Terrain = React.memo(function Terrain() {
   return (
     <svg className="terrain" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth=".96">
@@ -62,7 +49,7 @@ export function Stage({ children, cn, language, help, reset }) {
     <main>
       <Terrain />
       <div className="brand">
-        <Mark />
+        <img src={brandIcon} width="46" height="46" alt="" />
         LensPal <span>AR</span>
       </div>
       <aside>

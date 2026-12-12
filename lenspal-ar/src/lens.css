@@ -13,9 +13,6 @@ aside {
   gap: 8px;
   font-size: 28px;
 }
-.brand svg {
-  color: var(--primary);
-}
 .brand span {
   font-size: 14px;
   line-height: 25px;

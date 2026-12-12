@@ -162,9 +162,6 @@ aside {
   font-weight: 750;
   font-variation-settings: 'wdth' 106;
 }
-.brand svg {
-  color: var(--blue);
-}
 aside {
   right: 3vw;
 }

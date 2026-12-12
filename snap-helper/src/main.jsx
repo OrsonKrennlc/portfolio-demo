@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import brandIcon from './favicon.svg?inline'
 import { createRoot } from 'react-dom/client'
 import {
   C,
@@ -24,16 +25,6 @@ import { Chart, MapScreen } from './Map'
 import { Conditions, Advice, Finder, Review, Note } from './Shoot'
 import { Community, Library, Detail, Editor, Route, shareIn } from './Social'
 import './style.css'
-function Logo() {
-  return (
-    <svg width="45" height="45" viewBox="0 0 48 48" fill="currentColor">
-      <path d="M24 3C31 -2 40 4 40 11C49 14 50 26 44 31C47 40 36 48 29 45C22 52 11 46 10 39C0 38 -3 26 4 20C1 11 10 3 17 5Q20 1 24 3" />
-      <rect x="9" y="12" width="30" height="24" rx="8" fill="white" />
-      <path d="M10 29L18 20Q19 19 20 20L27 27L31 24Q32 23 33 24L38 29V35H10" />
-      <circle cx="29" cy="18.5" r="3" />
-    </svg>
-  )
-}
 function Contours() {
   return (
     <svg className="terrain" width="100%" height="100%" fill="none" stroke="currentColor">
@@ -72,7 +63,7 @@ function Stage({ children }) {
     <main>
       <Contours />
       <div className="brand">
-        <Logo />
+        <img src={brandIcon} width="45" height="45" alt="" />
         Snap Helper
       </div>
       <aside>

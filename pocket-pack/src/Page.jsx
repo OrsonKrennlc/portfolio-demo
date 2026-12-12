@@ -1,4 +1,5 @@
 import React from 'react'
+import brandIcon from './favicon.svg?inline'
 export const Icon = ({ name, fill = false }) => (
   <i className={'mi' + (fill ? ' fill' : '')} aria-hidden="true">
     {name}
@@ -9,21 +10,6 @@ export const Circle = ({ name, title, click, cls = '' }) => (
     <Icon name={name} />
   </button>
 )
-function Mark() {
-  return (
-    <svg viewBox="0 0 44 44" width="42" height="42" fill="none" aria-hidden="true">
-      <path d="M17 10V8c0-5 10-5 10 0v2" stroke="currentColor" strokeWidth="3.6" />
-      <path d="M5 22Q5 9 18 9h8q13 0 13 13v13q0 6-6 6H11q-6 0-6-6Z" fill="currentColor" />
-      <path d="M10 19h24" stroke="#c6f3ae" strokeWidth="2.2" strokeLinecap="round" />
-      <circle cx="22" cy="27" r="10" stroke="currentColor" strokeWidth="2" fill="#c6f3ae" />
-      <g stroke="currentColor" strokeWidth="1.55">
-        {[0, 60, 120, 180, 240, 300].map((a) => (
-          <path key={a} d="M19.9 17l6 10" transform={'rotate(' + a + ' 22 27)'} />
-        ))}
-      </g>
-    </svg>
-  )
-}
 const contours = Array.from({ length: 39 }, (_, i) => {
   let d = ''
   for (let j = 0; j <= 320; j++) {
@@ -73,7 +59,7 @@ export function Stage({ children, cn, language, help, reset }) {
     <main>
       <Terrain />
       <div className="brand">
-        <Mark />
+        <img src={brandIcon} width="42" height="42" alt="" />
         Pocket Pack
       </div>
       <aside>
