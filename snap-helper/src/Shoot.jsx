@@ -11,6 +11,8 @@ import {
   condLabels,
   photo,
   guideTip,
+  titleOf,
+  placeOf,
   sceneKeys,
   exValue,
   id,
@@ -78,7 +80,7 @@ export function Conditions() {
         <button className="spot" onClick={() => open('map', g)}>
           <img src={photo(g)} />
           <div>
-            <h3>{g.place}</h3>
+            <h3>{placeOf(g, L)}</h3>
             <small>{L('Confirm spot on map', '在地图上确认机位')}</small>
           </div>
           <I n="map" />
@@ -445,7 +447,7 @@ export function Review() {
       <Bar>{L('Save field note', '保存现场手记')}</Bar>
       <div className="scroll pad">
         <img className="shot" src={item.photo} />
-        <h3>{s.active.place}</h3>
+        <h3>{placeOf(s.active, L)}</h3>
         <p>
           {item.live ? L('Camera', '相机') : L('Demo image', '示例图')} · {condLabels(L)[0][s.scene.weather]}{' '}
           · {gridNames(L)[item.grid]}
@@ -500,7 +502,7 @@ export function Note() {
           </Button>
         )}
         <img className="shot" src={n.photo} />
-        <h2>{g.place}</h2>
+        <h2>{placeOf(g, L)}</h2>
         <p>
           {new Date(n.created).toLocaleString()} ·{' '}
           {n.outcome ? L('Try again', '待改进') : L('Keeper', '满意')}
@@ -514,7 +516,7 @@ export function Note() {
           <img src={photo(g)} />
           <div>
             <small>{L('Original guide', '原攻略')}</small>
-            <h3>{g.title}</h3>
+            <h3>{titleOf(g, L)}</h3>
           </div>
           <I n="chevron_right" />
         </button>

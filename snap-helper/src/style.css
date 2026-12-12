@@ -1414,3 +1414,17 @@ textarea {
 .heroText strong {
   font-size: 42px;
 }
+
+/* Keep the roofline, mountain ridges and tower visible in portrait guides. */
+.postImg:is([data-photo='wall'], [data-photo='palacecn'], [data-photo='seine']) {
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+.detailBody .widePhoto:is([data-photo='wall'], [data-photo='palacecn'], [data-photo='seine']) {
+  height: auto;
+  aspect-ratio: 2 / 3;
+}
+.hero > img[data-photo='palacecn'],
+.postImg[data-photo='palacecn'] img {
+  object-position: center top;
+}

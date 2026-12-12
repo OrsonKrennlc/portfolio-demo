@@ -422,3 +422,16 @@ https://github.com/tesseract-ocr/tessdata_fast
 /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */
 
 /** @license zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License */
+
+summer — https://unsplash.com/photos/palace-on-a-hill-overlooking-a-calm-lake-QIkL0-8956A
+palacecn — https://unsplash.com/photos/corner-tower-of-forbidden-city-beijing-ulorI4TWSPo
+wall — https://unsplash.com/photos/great-wall-of-china-on-forested-mountains-sSsDca_J1I0
+bund — https://unsplash.com/photos/a-city-skyline-at-night-with-lights-reflecting-off-the-water-br09pUVI3aA
+fuji — https://unsplash.com/photos/mount-fuji-reflected-in-calm-water-at-sunrise-WJAl9CtgdyA
+seine — https://unsplash.com/photos/eiffel-tower-and-seine-river-at-sunset-pqmy90uUxuc
+longevity — https://unsplash.com/photos/a-building-on-a-hill-by-the-water-z0_4Xf4mHX4
+willow — https://unsplash.com/photos/tranquil-lake-with-a-weeping-willow-and-distant-pagoda-7DRfeBMKYdc
+
+Salk Institute courtyard looking west to the Pacific — Travis Zhang (Qi Zhang), unmodified.
+https://commons.wikimedia.org/wiki/File:Salk_Institute_courtyard_looking_west_to_the_Pacific.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/

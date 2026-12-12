@@ -11,12 +11,16 @@ import {
   Exps,
   validPt,
   guideTip,
+  titleOf,
+  placeOf,
+  routeName,
+  routeSummary,
+  matchesGuide,
   condLabels,
   presets,
   original,
   photo,
   advice,
-  length,
   id,
   mapsURL,
   defaultScene,
@@ -24,6 +28,7 @@ import {
   pics,
   sceneKeys,
 } from './core'
+import oldBookmarks from './assets/legacy-bookmarks.json'
 import { Chart } from './Map'
 import { Grid, gridNames } from './Shoot'
 function safe(url) {
@@ -59,7 +64,7 @@ function validGuide(data) {
     place: data.place.slice(0, 70),
     pt: data.pt.slice(0, 2),
     tip: data.tip.slice(0, 500),
-    key: Object.hasOwn(pics, data.key) ? String(data.key) : 'gate',
+    key: Object.hasOwn(pics, data.key) ? String(data.key) : 'summer',
     grid: [0, 1, 2, 3].includes(data.grid) ? data.grid : 0,
     author: String(data.author || 'Guest').slice(0, 42),
     source: safe(data.source) ? String(data.source) : '',
@@ -80,7 +85,12 @@ function exportData(g) {
   return { title, place, pt, tip, key, grid, author, scene, settings, source }
 }
 async function share(g, L, toast) {
-  const text = [g.title + ' · ' + g.place, g.tip, gridNames(L)[g.grid], mapsURL(g.pt)].join('\n')
+  const text = [
+    titleOf(g, L) + ' · ' + placeOf(g, L),
+    guideTip(g, L),
+    gridNames(L)[g.grid],
+    mapsURL(g.pt),
+  ].join('\n')
   const url =
     location.protocol.startsWith('http') && !['127.0.0.1', 'localhost'].includes(location.hostname)
       ? location.href.split('#')[0] + '#guide=' + encodeURIComponent(JSON.stringify(exportData(g)))
@@ -121,13 +131,23 @@ function Toggle({ item: g, like = false }) {
     )
   return <Circle n="bookmark" label={label} aria-pressed={on} fill={on} act={() => toggle(key, g.id)} />
 }
+// Removed examples remain accessible only when a previous visitor bookmarked them.
+function savedExamples(saved) {
+  return [
+    ...original.stops.slice(1),
+    ...oldBookmarks
+      .filter((g) => saved.includes(g.id))
+      .map((g) => ({ ...g, scene: { ...defaultScene, ...g.scene } })),
+  ].filter((g) => saved.includes(g.id))
+}
 function ListItem({ g, act, sub }) {
+  const { L } = useApp()
   return (
     <button className="spot" onClick={act}>
       <img src={photo(g)} />
       <div>
-        <h3>{g.title || g.guide?.place}</h3>
-        <small>{sub || g.place}</small>
+        <h3>{titleOf(g, L) || placeOf(g.guide, L)}</h3>
+        <small>{sub || placeOf(g, L)}</small>
       </div>
       <I n="chevron_right" />
     </button>
@@ -137,10 +157,8 @@ export function Community() {
   const { L, s, open } = useApp(),
     [filter, set] = useState(0),
     [query, search] = useState('')
-  const list = [...s.posts, ...presets].filter(
-    (g) =>
-      (!filter || (filter === 1 ? s.saved.includes(g.id) : g.mine)) &&
-      (g.title + ' ' + g.place + ' ' + g.author).toLowerCase().includes(query.toLowerCase()),
+  const list = [...s.posts, ...presets, ...(filter === 1 ? savedExamples(s.saved) : [])].filter(
+    (g) => (!filter || (filter === 1 ? s.saved.includes(g.id) : g.mine)) && matchesGuide(g, query),
   )
   return (
     <>
@@ -164,16 +182,20 @@ export function Community() {
         />
         {list.map((g) => (
           <article key={g.id}>
-            <button className="postImg" onClick={() => open('detail', g)}>
+            <button
+              className="postImg"
+              data-photo={g.photo ? undefined : g.key}
+              onClick={() => open('detail', g)}
+            >
               <img src={photo(g)} />
               <span>
                 <I n="location_on" fill />
-                {g.place}
+                {placeOf(g, L)}
               </span>
             </button>
             <div className="postInfo">
               <button onClick={() => open('detail', g)}>
-                <h3>{g.title}</h3>
+                <h3>{titleOf(g, L)}</h3>
                 <small>
                   {g.author} · {gridNames(L)[g.grid]}
                 </small>
@@ -204,14 +226,25 @@ export function Community() {
 export function Library() {
   const { s, open, L } = useApp(),
     [tab, set] = useState(0)
-  const guides = [
-    ...new Map(
-      [s.active, ...s.guides, ...presets, ...s.posts, ...s.route.stops, ...s.notes.map((n) => n.guide)].map(
-        (g) => [g.id, g],
-      ),
-    ).values(),
-  ]
-  const items = tab === 0 ? s.notes : tab === 1 ? guides.filter((g) => s.saved.includes(g.id)) : guides
+  const guides = [...presets, ...s.guides, ...s.posts]
+  const items =
+    tab === 0
+      ? s.notes
+      : tab === 2
+        ? guides
+        : [
+            ...new Map(
+              [
+                ...s.notes.map((n) => n.guide),
+                ...savedExamples(s.saved),
+                ...s.route.stops,
+                s.active,
+                ...guides,
+              ]
+                .filter((g) => s.saved.includes(g.id))
+                .map((g) => [g.id, g]),
+            ).values(),
+          ]
   return (
     <>
       <header>
@@ -229,7 +262,9 @@ export function Library() {
           <ListItem
             g={g}
             key={g.id}
-            sub={!tab ? new Date(g.created).toLocaleDateString() + ' · ' + gridNames(L)[g.grid] : g.place}
+            sub={
+              !tab ? new Date(g.created).toLocaleDateString() + ' · ' + gridNames(L)[g.grid] : placeOf(g, L)
+            }
             act={() => open(tab ? 'detail' : 'note', g)}
           />
         ))}
@@ -289,7 +324,12 @@ export function Detail() {
     <>
       <Bar action={<Toggle item={g} />}>{L('Photo guide', '拍摄攻略')}</Bar>
       <div className="scroll pad detailBody">
-        <button className="widePhoto" onClick={() => show(!grid)} aria-pressed={grid}>
+        <button
+          className="widePhoto"
+          data-photo={g.photo ? undefined : g.key}
+          onClick={() => show(!grid)}
+          aria-pressed={grid}
+        >
           <img src={photo(g)} />
           {grid && <Grid mode={g.grid} />}
           <span>
@@ -297,7 +337,7 @@ export function Detail() {
             {gridNames(L)[g.grid]}
           </span>
         </button>
-        <h2>{g.title}</h2>
+        <h2>{titleOf(g, L)}</h2>
         <div className="hrow">
           <small>
             {g.author} · {condLabels(L)[4][g.scene.lens]}
@@ -313,7 +353,7 @@ export function Detail() {
         <button className="spot" onClick={() => open('map', g)}>
           <I n="location_on" fill />
           <div>
-            <h3>{g.place}</h3>
+            <h3>{placeOf(g, L)}</h3>
             <small>
               {g.pt[1].toFixed(5)}, {g.pt[0].toFixed(5)}
             </small>
@@ -331,6 +371,25 @@ export function Detail() {
               '用户提供，拍摄前请核实位置和光线。',
             )}
           </p>
+        )}
+        {g.key === 'salk' && !g.photo && (
+          <small>
+            © Travis Zhang (Qi Zhang) ·{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
+              CC BY-SA 4.0
+            </a>
+          </small>
+        )}
+        {g.id === 'salk' && (
+          <a
+            className="link"
+            href="https://www.salk.edu/about/visiting-salk/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {L('Plan a visit · Reservation required', '参观须预约 · 查看访客须知')}
+            <I n="open_in_new" />
+          </a>
         )}
         {safe(g.source) && (
           <a className="link" href={g.source} target="_blank" rel="noopener noreferrer">
@@ -386,10 +445,10 @@ export function Route() {
             <I n="open_in_full" />
           </b>
         </button>
-        <h2>{r.example ? L('Coastal walk', '海岸漫步') : r.name}</h2>
+        <h2>{routeName(r, L)}</h2>
         <p>
-          {r.stops.length} {L('stops', '个机位')} · {length(r.path || r.stops.map((g) => g.pt)).toFixed(1)} km
-          · {r.path ? L('Track', '轨迹') : L('Straight lines', '直线示意')}
+          {routeSummary(r, L)}
+          {r.stops.length > 1 && ' · ' + (r.path ? L('Track', '轨迹') : L('Straight lines', '直线示意'))}
         </p>
         {r.stops.map((g, i) => (
           <div key={g.id} className="routeRow">
@@ -397,8 +456,8 @@ export function Route() {
               <b>{i + 1}</b>
               <img src={photo(g)} />
               <div>
-                <h3>{g.place}</h3>
-                <small>{g.title}</small>
+                <h3>{placeOf(g, L)}</h3>
+                <small>{titleOf(g, L)}</small>
               </div>
             </button>
             {i > 0 && (
@@ -435,7 +494,7 @@ export function Route() {
         </button>
         {!r.example && (
           <button className="link" onClick={() => select(presets[0], false, original)}>
-            {L('Restore coastal walk', '恢复海岸路线')}
+            {L('Restore Kunming Lake walk', '恢复昆明湖路线')}
           </button>
         )}
         <small>© OpenStreetMap · OpenFreeMap</small>
@@ -506,7 +565,7 @@ export function Editor() {
       title: '',
       author: L('You', '我'),
       pt: start.pt,
-      place: start.place,
+      place: placeOf(start, L),
       key: start.key,
       tip: note?.text || '',
       source: '',
@@ -543,7 +602,13 @@ export function Editor() {
       }
       const found = presets.find((g) => g.source === value)
       if (found) {
-        edit({ ...found, photo: null })
+        edit({
+          ...exportData(found),
+          title: titleOf(found, L),
+          place: placeOf(found, L),
+          tip: guideTip(found, L),
+          photo: null,
+        })
         return
       }
       const match = decodeURIComponent(value).match(/(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/)
@@ -666,7 +731,7 @@ export function Editor() {
           <>
             <button className="link" onClick={() => select(presets[0], false, original)}>
               <I n="route" />
-              {L('Try Coastal walk · 3 stops', '体验海岸路线 · 3 个机位')}
+              {L('Try Kunming Lake walk · 3 stops', '体验昆明湖路线 · 3 个机位')}
             </button>
             <label>
               {L('Source link (optional)', '来源链接（选填）')}
@@ -712,11 +777,11 @@ export function Editor() {
         <label>
           {L('Select a photo spot', '选择机位')}
           <select
-            value={locations.find((t) => t.place === form.place)?.id || ''}
+            value={locations.find((t) => placeOf(t, L) === form.place)?.id || ''}
             onChange={(e) => {
               const g = locations.find((x) => x.id === e.target.value)
               if (g) {
-                edit({ place: g.place, pt: g.pt })
+                edit({ place: placeOf(g, L), pt: g.pt })
                 setTrack(null)
               } else show(true)
             }}
@@ -724,7 +789,7 @@ export function Editor() {
             <option value="">{L('Custom location', '自定义位置')}</option>
             {locations.map((g) => (
               <option key={g.id} value={g.id}>
-                {g.place}
+                {placeOf(g, L)}
               </option>
             ))}
           </select>

@@ -12,7 +12,8 @@ p.on('pageerror', (e) => {
   console.error(e.message.slice(0, 160))
   errors.push(e.message)
 })
-p.setDefaultTimeout(3500)
+p.setDefaultTimeout(4500)
+p.setDefaultNavigationTimeout(90000)
 const wait = (ms = 240) => p.waitForTimeout(ms),
   btn = (name) => p.getByRole('button', { name, exact: true }).last().click(),
   txt = (name) => p.getByText(name, { exact: true }).last().click(),
@@ -40,6 +41,20 @@ try {
   await wait(320)
   await p.screenshot({ path: '/private/tmp/sh-preview.png' })
   await shot('home')
+  await has('Summer Palace')
+  await btn('Community')
+  assert.deepEqual(await p.locator('.postInfo h3').allTextContents(), [
+    'Summer Palace',
+    'Forbidden City',
+    'Great Wall',
+    'The Bund',
+    'Mount Fuji',
+    'River Seine',
+    'Salk Institute',
+    'Golden Gate',
+    'Soft tide',
+  ])
+  await btn('Today')
   const choose = async (label, v) => p.getByLabel(label, { exact: true }).last().selectOption(String(v))
   const fill = async (what, text) => p.getByLabel(what, { exact: true }).fill(text)
   await btn('Check conditions')
@@ -86,7 +101,7 @@ try {
   const savedPath = await saved.path()
   await btn('On map')
   await shot('spot')
-  assert((await p.getByLabel('Navigate').getAttribute('href')).includes('destination=37.804'))
+  assert((await p.getByLabel('Navigate').getAttribute('href')).includes('destination=39.989949,116.269241'))
   await btn('Back')
   await btn('Back')
   await btn('Explore')
@@ -95,20 +110,24 @@ try {
   await btn('Saved')
   await has('Two towers')
   await btn('Today')
-  await txt('Coastal walk')
+  await txt('Kunming Lake walk')
   await shot('route')
   await btn('Open map')
   await shot('map')
   await btn('Preview')
   await shot('turn')
   await btn('Next turn')
-  await has('Turn right Coastal Trail')
+  await btn('Next turn')
+  await btn('Next turn')
+  await has('Turn right Seventeen-Arch Bridge')
   await btn('End preview')
   await btn('Zoom out')
-  await p.locator('.searchline input').fill('Palace')
-  await btn('Palace of Fine Arts')
+  await p.locator('.searchline input').fill('索尔克')
+  await btn('La Jolla, San Diego')
+  assert((await p.getByLabel('Navigate').getAttribute('href')).includes('destination=32.88705,-117.24585'))
+  await shot('salk')
   await btn('Shoot')
-  await has('Palace of Fine Arts')
+  await has('La Jolla, San Diego')
   await btn('Back')
   await btn('Open viewfinder')
   await btn('Live camera')
@@ -118,13 +137,11 @@ try {
   await btn('Retake')
   await btn('Close')
   await btn('Import guide')
-  await p
-    .locator('[type=file]')
-    .setInputFiles({
-      name: 'shared.json',
-      mimeType: 'application/json',
-      buffer: await (await import('node:fs/promises')).readFile(savedPath),
-    })
+  await p.locator('[type=file]').setInputFiles({
+    name: 'shared.json',
+    mimeType: 'application/json',
+    buffer: await (await import('node:fs/promises')).readFile(savedPath),
+  })
   await has('Guide loaded. Check the details.')
   await btn('Use this guide')
   await has('Two towers')
@@ -162,6 +179,7 @@ try {
   await btn('手记')
   assert.equal(await p.locator('.notes .spot').count(), 1)
   await btn('社区')
+  await has('颐和园')
   await shot('cn-community')
   await btn('地图')
   await shot('cn-map')

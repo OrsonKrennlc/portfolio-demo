@@ -15,7 +15,12 @@ import {
   guideTip,
   photo,
   condLabels,
-  length,
+  titleOf,
+  placeOf,
+  routeName,
+  routeSummary,
+  routeFor,
+  restoreSession,
   advice,
   presets,
   original,
@@ -102,7 +107,7 @@ function Home() {
   return (
     <div className="home">
       <div className="hero">
-        <img src={photo(g)} alt={g.title} />
+        <img src={photo(g)} data-photo={g.photo ? undefined : g.key} alt={titleOf(g, L)} />
         <div className="shade" />
         <div className="today">
           <h1>{L('Today', '今天')}</h1>
@@ -118,12 +123,12 @@ function Home() {
           <span className="sun">
             <I n={['light_mode', 'wb_twilight', 'twilight', 'dark_mode'][scene.light]} />
             {labels[1][scene.light]}
-            {r.example && scene.light === 1 && L(' · 6:42 PM', ' · 18:42')}
+            {g.id === 'summer' && scene.light === 1 && L(' · 5:20 PM', ' · 17:20')}
           </span>
-          <strong>{g.id === 'gate' ? L('Golden Gate', '金门大桥') : g.title}</strong>
+          <strong>{titleOf(g, L)}</strong>
           <span>
             <I n="location_on" fill />
-            {g.id === 'gate' ? L('Golden Gate Overlook', '金门大桥观景台') : g.place}
+            {placeOf(g, L)}
             <I n="chevron_right" />
           </span>
         </button>
@@ -155,11 +160,8 @@ function Home() {
             <Chart route={r} mini />
           </div>
           <div>
-            <h3>{r.example ? L('Coastal walk', '海岸漫步') : r.name}</h3>
-            <small>
-              {r.stops.length} {L(r.stops.length === 1 ? 'stop' : 'stops', '个机位')} ·{' '}
-              {length(r.path || r.stops.map((p) => p.pt)).toFixed(1)} km
-            </small>
+            <h3>{routeName(r, L)}</h3>
+            <small>{routeSummary(r, L)}</small>
           </div>
           <I n="chevron_right" />
         </button>
@@ -238,7 +240,14 @@ function Help() {
           <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">
             Open-Meteo
           </a>{' '}
-          · Photos via Unsplash
+          · Photos via Unsplash and{' '}
+          <a
+            href="https://commons.wikimedia.org/wiki/File:Salk_Institute_courtyard_looking_west_to_the_Pacific.jpg"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Travis Zhang (CC BY-SA 4.0)
+          </a>
         </p>
       </div>
     </>
@@ -299,10 +308,7 @@ function App({ db, seed }) {
       toast(has ? L('Removed from saved', '已移出收藏') : L('Saved to Notes', '已收藏到手记'))
   }
   function select(g, shoot = false, route = null) {
-    const found = s.route.stops.some((t) => t.id === g.id)
-    const useRoute =
-      route ||
-      (found ? s.route : original.stops.some((t) => t.id === g.id) ? original : { name: g.place, stops: [g] })
+    const useRoute = route || routeFor(g, s.route)
     patch({
       active: g,
       scene: { ...g.scene },
@@ -317,7 +323,10 @@ function App({ db, seed }) {
     values = s.manual || advice(scene, s.priority)
   const locations = [
     ...new Map(
-      [...s.route.stops, ...presets, ...s.guides, ...s.posts, s.active].map((g) => [g.id, g]),
+      [...original.stops, ...s.route.stops, ...presets, ...s.guides, ...s.posts, s.active].map((g) => [
+        g.id,
+        g,
+      ]),
     ).values(),
   ]
   useEffect(() => {
@@ -434,6 +443,6 @@ async function boot() {
     db = await dbOpen()
     seed = await load(db)
   } catch {}
-  createRoot(document.getElementById('root')).render(<App db={db} seed={seed || initial} />)
+  createRoot(document.getElementById('root')).render(<App db={db} seed={restoreSession(seed)} />)
 }
 boot()

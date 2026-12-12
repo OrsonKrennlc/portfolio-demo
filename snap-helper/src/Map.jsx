@@ -1,7 +1,23 @@
 import React, { useRef, useState, useLayoutEffect, useEffect } from 'react'
 import legs from './assets/walk.json'
-import tiles from './assets/bay.json'
-import { I, Circle, Button, useApp, length, dist, photo, clamp, mapsURL } from './core'
+import bay from './assets/bay.json'
+import atlas from './assets/atlas.json'
+import {
+  I,
+  Circle,
+  Button,
+  useApp,
+  length,
+  placeOf,
+  titleOf,
+  routeFor,
+  routeName,
+  matchesGuide,
+  dist,
+  photo,
+  clamp,
+  mapsURL,
+} from './core'
 const project = ([x, y]) => [
   ((x + 180) / 360) * 8192,
   (1 - Math.asinh(Math.tan((clamp(y, -85, 85) * Math.PI) / 180)) / Math.PI) * 4096,
@@ -10,7 +26,7 @@ const invert = ([x, y]) => [
   (x / 8192) * 360 - 180,
   (Math.atan(Math.sinh(Math.PI * (1 - y / 4096))) * 180) / Math.PI,
 ]
-const cache = tiles.map(([x, y, d]) => [
+const cache = [...bay, ...atlas].map(([x, y, d]) => [
   x,
   y,
   Object.fromEntries(Object.entries(d).map(([k, p]) => [k, new Path2D(p)])),
@@ -28,6 +44,21 @@ const labels = [
   ['Baker Beach', -122.484, 37.792],
   ['Fort Point', -122.475, 37.8105],
   ['Crissy Field', -122.466, 37.805],
+  ['Kunming Lake', 116.2682, 39.9934, '昆明湖'],
+  ['Longevity Hill', 116.26796, 39.9984, '万寿山'],
+  ['East Gate', 116.2761, 39.9967, '东宫门'],
+  ['Jingming Tower', 116.26775, 39.98497, '景明楼'],
+  ['Forbidden City', 116.3903, 39.9167, '故宫'],
+  ['Jingshan Park', 116.3904, 39.9245, '景山公园'],
+  ['Beihai Park', 116.3821, 39.9273, '北海公园'],
+  ['Mutianyu', 116.55379, 40.42541, '慕田峪村'],
+  ['Huangpu River', 121.4901, 31.238, '黄浦江'],
+  ['Lujiazui', 121.4997, 31.2395, '陆家嘴'],
+  ['Lake Kawaguchiko', 138.764, 35.5203, '河口湖'],
+  ['Eiffel Tower', 2.2945, 48.8583, '埃菲尔铁塔'],
+  ['Seine', 2.2969, 48.8626, '塞纳河'],
+  ['Pacific Ocean', -117.254, 32.885, '太平洋'],
+  ['UC San Diego', -117.238, 32.882, '加州大学圣迭戈分校'],
   ['Golden Gate Park', -122.482, 37.77],
 ]
 function extent(points, w, h, mini) {
@@ -92,7 +123,7 @@ export function Chart({ route, current, choose, mini = false, extra = [], gps, w
   useEffect(() => {
     if (gps) focus(gps, 1400)
   }, [gps])
-  const outside = cx < 1307 || cx >= 1312 || cy < 3164 || cy >= 3167
+  const outside = !cache.some(([x, y]) => x === Math.floor(cx) && y === Math.floor(cy))
   useLayoutEffect(() => {
     if (!w || !h || z <= 0) return
     const c = canvas.current.getContext('2d'),
@@ -152,7 +183,8 @@ export function Chart({ route, current, choose, mini = false, extra = [], gps, w
       c.restore()
     }
     if (!mini)
-      labels.forEach(([s, x, y], i) => {
+      labels.forEach(([en, x, y, zh], i) => {
+        const s = L(en, zh || en)
         if ((z < 500 && i > 7) || (z < 210 && i % 3)) return
         const [a, b] = xy([x, y])
         if (
@@ -185,7 +217,7 @@ export function Chart({ route, current, choose, mini = false, extra = [], gps, w
         c.stroke()
       }
     }
-  }, [w, h, cx, cy, z, route])
+  }, [w, h, cx, cy, z, route, L])
   const at = (e) => {
     let rect = canvas.current.getBoundingClientRect()
     return [((e.clientX - rect.left) * w) / rect.width, ((e.clientY - rect.top) * h) / rect.height]
@@ -248,7 +280,7 @@ export function Chart({ route, current, choose, mini = false, extra = [], gps, w
               className={'pin ' + (sel ? 'sel ' : '') + (j < 0 ? 'place' : '')}
               key={i}
               style={{ left, top }}
-              aria-label={p.place}
+              aria-label={placeOf(p, L)}
               onClick={() => choose?.(p)}
             >
               <b>{j < 0 ? <I n="photo_camera" fill /> : j + 1}</b>
@@ -290,7 +322,7 @@ export function MapScreen() {
     [step, stepTo] = useState(0),
     [search, query] = useState(''),
     [finding, find] = useState(false)
-  const route = s.route,
+  const route = React.useMemo(() => routeFor(current, s.route), [current, s.route]),
     stops = route.stops,
     idx = stops.findIndex((p) => p.id === current.id),
     extras = locations.filter((p) => !stops.some((t) => t.id === p.id || dist(t.pt, p.pt) < 0.03))
@@ -340,9 +372,11 @@ export function MapScreen() {
         ? L('Start walking', '开始步行')
         : cue.type === 'arrive'
           ? L('Arrive at', '到达')
-          : cue.dir?.includes('left')
-            ? L('Turn left', '左转')
-            : L('Turn right', '右转')
+          : cue.dir === 'straight'
+            ? L('Continue', '直行')
+            : cue.dir?.includes('left')
+              ? L('Turn left', '左转')
+              : L('Turn right', '右转')
     return (
       <div className="mapPage">
         <div className="walkNav">
@@ -351,7 +385,7 @@ export function MapScreen() {
             <small>
               {L('Walk preview', '步行预览')} · {leg + 1} → {leg + 2} · {guide.minutes} {L('min', '分钟')}
             </small>
-            <h3>{dest.place}</h3>
+            <h3>{placeOf(dest, L)}</h3>
           </div>
         </div>
         <Chart
@@ -371,14 +405,22 @@ export function MapScreen() {
                   ? 'directions_walk'
                   : cue.type === 'arrive'
                     ? 'flag'
-                    : cue.dir.includes('left')
-                      ? 'turn_left'
-                      : 'turn_right'
+                    : cue.dir === 'straight'
+                      ? 'directions_walk'
+                      : cue.dir?.includes('left')
+                        ? 'turn_left'
+                        : 'turn_right'
               }
             />
             <div>
               <h3>
-                {dir} {cue.type === 'arrive' ? dest.place : cue.road || ''}
+                {dir}{' '}
+                {cue.type === 'arrive'
+                  ? placeOf(dest, L)
+                  : L(
+                      { 十七孔桥: 'Seventeen-Arch Bridge', 东堤: 'East Causeway' }[cue.road] || cue.road,
+                      cue.road,
+                    )}
               </h3>
               <small>
                 {cue.m > 0 ? cue.m + ' m · ' : ''}
@@ -431,7 +473,7 @@ export function MapScreen() {
       {search && (
         <div className="results">
           {[...stops, ...extras]
-            .filter((p) => (p.place + p.title).toLowerCase().includes(search.toLowerCase()))
+            .filter((p) => matchesGuide(p, search))
             .map((p) => (
               <button
                 key={p.id}
@@ -442,12 +484,12 @@ export function MapScreen() {
                 }}
               >
                 <I n="place" />
-                {p.place}
+                {placeOf(p, L)}
               </button>
             ))}
-          {![...stops, ...extras].some((p) =>
-            (p.place + p.title).toLowerCase().includes(search.toLowerCase()),
-          ) && <p>{L('No saved spot found', '未找到机位')}</p>}
+          {![...stops, ...extras].some((p) => matchesGuide(p, search)) && (
+            <p>{L('No saved spot found', '未找到机位')}</p>
+          )}
         </div>
       )}
       <Chart
@@ -463,24 +505,32 @@ export function MapScreen() {
       />
       <section className="mapinfo">
         <div className="hrow">
-          <button className="link" onClick={() => open('route')}>
-            <I n="route" />
-            {route.example ? L('Coastal walk', '海岸漫步') : route.name} ·{' '}
-            {length(route.path || stops.map((p) => p.pt)).toFixed(1)} km
-          </button>
+          {route === s.route && stops.length > 1 ? (
+            <button className="link" onClick={() => open('route')}>
+              <I n="route" />
+              {routeName(route, L)} · {length(route.path || stops.map((p) => p.pt)).toFixed(1)} km
+            </button>
+          ) : (
+            <button className="link" onClick={() => open('detail', current)}>
+              <I n="location_on" />
+              {titleOf(current, L)}
+            </button>
+          )}
           <Circle n="add_location_alt" label={L('Import a guide', '导入攻略')} act={() => open('import')} />
         </div>
-        <div className="stops">
-          {stops.map((p, i) => (
-            <button key={p.id} aria-pressed={p.id === current.id} onClick={() => set(p)}>
-              {i + 1} · {p.place}
-            </button>
-          ))}
-        </div>
+        {stops.length > 1 && (
+          <div className="stops">
+            {stops.map((p, i) => (
+              <button key={p.id} aria-pressed={p.id === current.id} onClick={() => set(p)}>
+                {i + 1} · {placeOf(p, L)}
+              </button>
+            ))}
+          </div>
+        )}
         <button className="spot" onClick={() => open('detail', current)}>
           <img src={photo(current)} />
           <div>
-            <h3>{current.place}</h3>
+            <h3>{placeOf(current, L)}</h3>
             <small>
               {gps ? dist(gps, current.pt).toFixed(2) + ' km · ' : ''}
               {current.pt[1].toFixed(4)}°, {current.pt[0].toFixed(4)}°
@@ -491,7 +541,7 @@ export function MapScreen() {
         {walk && (
           <p className="hint">
             {L('Route preview', '路线预览')} ·{' '}
-            {next ? L('Next stop: ', '下一站：') + next.place : L('Final stop', '终点')}
+            {next ? L('Next stop: ', '下一站：') + placeOf(next, L) : L('Final stop', '终点')}
           </p>
         )}
         <div className="row">
