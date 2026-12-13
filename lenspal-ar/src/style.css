@@ -1,6 +1,6 @@
 @font-face {
   font-family: Flex;
-  src: url('@fontsource-variable/roboto-flex/files/roboto-flex-latin-full-normal.woff2');
+  src: url('../../shared/flex.woff2');
   font-weight: 100 1000;
   font-display: swap;
 }

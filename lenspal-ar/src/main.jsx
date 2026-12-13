@@ -3,11 +3,11 @@ import { createRoot } from 'react-dom/client'
 import { Stage, Icon, Circle } from './Page'
 import { usePinTracking } from './tracking'
 import { Simulator, Missions, ExposureLine } from './Practice'
-import garden from './assets/garden.jpg'
-import dial from './assets/dial.jpg'
-import scanner from './assets/scan.jpg'
-import align from './assets/calibrate.jpg'
-import careImg from './assets/care.jpg'
+import garden from './assets/garden.jpg?photo'
+import dial from './assets/dial.jpg?photo'
+import scanner from './assets/scan.jpg?photo'
+import align from './assets/calibrate.jpg?photo'
+import careImg from './assets/care.jpg?photo'
 import './style.css'
 import './lens.css'
 
@@ -284,7 +284,12 @@ function App() {
         {live ? (
           <video ref={feed} autoPlay muted playsInline />
         ) : (
-          <img className="garden" src={garden} alt={L('Camera on a café table', '咖啡桌上的相机')} />
+          <img
+            className="garden"
+            fetchPriority="high"
+            src={garden}
+            alt={L('Camera on a café table', '咖啡桌上的相机')}
+          />
         )}
         <div className="shade" />
         <div className="hud">

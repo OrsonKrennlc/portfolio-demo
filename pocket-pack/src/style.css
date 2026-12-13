@@ -1,6 +1,6 @@
 @font-face {
   font-family: Flex;
-  src: url('@fontsource-variable/roboto-flex/files/roboto-flex-latin-full-normal.woff2');
+  src: url('../../shared/flex.woff2');
   font-weight: 100 1000;
   font-display: swap;
 }
@@ -337,6 +337,29 @@ h3 {
   mask-image: linear-gradient(#0006 0%, #000 50%, #0008 100%);
   z-index: -1;
 }
+.modelStatus {
+  position: absolute;
+  inset: 25% 10%;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--green);
+}
+.modelStatus[role]::before {
+  content: '';
+  margin: auto;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #10593f22;
+  border-top-color: currentColor;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .modelStatus[role]::before { animation: spin 0.9s infinite linear }
+}
+@keyframes spin { to { transform: rotate(360deg) } }
+.thumb.placeholder { display: grid; place-items: center; opacity: .55 }
 .viewer canvas {
   display: block;
   width: 100%;

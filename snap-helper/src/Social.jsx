@@ -1,6 +1,4 @@
 import React, { useState } from 'react'
-import { readEnglish } from './ocr'
-import exifr from 'exifr/dist/lite.esm.mjs'
 import {
   useApp,
   Button,
@@ -187,7 +185,7 @@ export function Community() {
               data-photo={g.photo ? undefined : g.key}
               onClick={() => open('detail', g)}
             >
-              <img src={photo(g)} />
+              <img loading="lazy" src={photo(g)} />
               <span>
                 <I n="location_on" fill />
                 {placeOf(g, L)}
@@ -454,7 +452,7 @@ export function Route() {
           <div key={g.id} className="routeRow">
             <button className="spot" onClick={() => open('detail', g)}>
               <b>{i + 1}</b>
-              <img src={photo(g)} />
+              <img loading="lazy" src={photo(g)} />
               <div>
                 <h3>{placeOf(g, L)}</h3>
                 <small>{titleOf(g, L)}</small>
@@ -543,7 +541,9 @@ async function readPhoto(file) {
   c.height = image.height * k
   c.getContext('2d').drawImage(image, 0, 0, c.width, c.height)
   image.close()
-  const meta = await exifr.parse(file).catch(() => null),
+  const meta = await import('exifr/dist/lite.esm.mjs')
+      .then(({ default: exifr }) => exifr.parse(file))
+      .catch(() => null),
     pt = [meta?.longitude, meta?.latitude]
   let ocr = ''
   if (window.TextDetector)
@@ -683,6 +683,7 @@ export function Editor() {
     wait(true)
     msg(L('Reading English text on this device…', '正在本机识别英文文字…'))
     try {
+      const { readEnglish } = await import('./ocr')
       const tip = await readEnglish(form.photo)
       if (!tip) throw Error()
       edit({ tip })

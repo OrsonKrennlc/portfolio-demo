@@ -1,7 +1,6 @@
 import React, { useRef, useState, useLayoutEffect, useEffect } from 'react'
 import legs from './assets/walk.json'
-import bay from './assets/bay.json'
-import atlas from './assets/atlas.json'
+import { covers, useTiles } from '../../shared/useTiles'
 import {
   I,
   Circle,
@@ -26,11 +25,6 @@ const invert = ([x, y]) => [
   (x / 8192) * 360 - 180,
   (Math.atan(Math.sinh(Math.PI * (1 - y / 4096))) * 180) / Math.PI,
 ]
-const cache = [...bay, ...atlas].map(([x, y, d]) => [
-  x,
-  y,
-  Object.fromEntries(Object.entries(d).map(([k, p]) => [k, new Path2D(p)])),
-])
 const labels = [
   ['PACIFIC OCEAN', -122.493, 37.802],
   ['PRESIDIO', -122.463, 37.797],
@@ -123,7 +117,8 @@ export function Chart({ route, current, choose, mini = false, extra = [], gps, w
   useEffect(() => {
     if (gps) focus(gps, 1400)
   }, [gps])
-  const outside = !cache.some(([x, y]) => x === Math.floor(cx) && y === Math.floor(cy))
+  const outside = !covers(cx, cy)
+  const cache = useTiles(cx, cy, z, w, h)
   useLayoutEffect(() => {
     if (!w || !h || z <= 0) return
     const c = canvas.current.getContext('2d'),
@@ -217,7 +212,7 @@ export function Chart({ route, current, choose, mini = false, extra = [], gps, w
         c.stroke()
       }
     }
-  }, [w, h, cx, cy, z, route, L])
+  }, [w, h, cx, cy, z, route, L, cache])
   const at = (e) => {
     let rect = canvas.current.getBoundingClientRect()
     return [((e.clientX - rect.left) * w) / rect.width, ((e.clientY - rect.top) * h) / rect.height]

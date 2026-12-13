@@ -1,6 +1,7 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
-import { pathToFileURL } from 'node:url'
+import { preview } from 'vite'
+import { previewUrl } from '../shared/preview.mjs'
 import { stock, initial, measure, places, arrange, options } from './src/plan.js'
 const dict = Object.fromEntries(stock.map((i) => [i.id, i]))
 for (const t of initial().trips) {
@@ -21,7 +22,7 @@ p.on('console', (m) => {
   if (m.type() === 'error' || m.type() === 'warning') console.log(m.text().slice(0, 270))
 })
 p.setDefaultTimeout(4500)
-await p.goto(process.env.DEMO || pathToFileURL('dist/index.html').href)
+await p.goto(await previewUrl(preview))
 const txt = (n) => p.getByText(n, { exact: true }).last()
 const click = async (n) => {
   await txt(n).click()

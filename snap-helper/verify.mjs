@@ -1,6 +1,7 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
-import { pathToFileURL } from 'node:url'
+import { preview } from 'vite'
+import { previewUrl } from '../shared/preview.mjs'
 const b = await chromium.launch({
   channel: 'chrome',
   headless: true,
@@ -35,7 +36,7 @@ const shot = async (n) => {
   await p.locator('.device').screenshot({ path: '/private/tmp/sh-' + n + '.png' })
 }
 try {
-  await p.goto(process.env.DEMO || pathToFileURL('index.html').href)
+  await p.goto(await previewUrl(preview))
   await p.locator('.hero').waitFor()
   await p.evaluate(() => document.fonts.ready)
   await wait(320)

@@ -1,6 +1,6 @@
 # Snap Helper
 
-面向摄影外拍的网页原型。打开本目录的 index.html 可独立体验，无需安装。默认英文，桌面右上角可切换中文。手机窄屏下在 Notes → 帮助中切换语言或重置演示。
+面向摄影外拍的网页原型。可通过 GitHub Pages 直接体验。默认英文，桌面右上角可切换中文。手机窄屏下在 Notes → 帮助中切换语言或重置演示。
 
 ## 体验路线
 
@@ -15,11 +15,11 @@
 - 数据保存在当前浏览器的 IndexedDB，不提供账号或多用户云端同步。浏览器清理存储或重置演示会清除本机记录。
 - 示例光线、时刻和温度是初始演示值。Get weather 使用选中机位的经纬度向 Open-Meteo 查询天气。设备定位与相机权限分别按需申请。演示不要求启用这两种权限。
 - 构图辅助采用网格与手动主体标记。参数建议是简化的曝光规则，不控制相机硬件。示例图片与机位为构图参考，非实测复刻点。
-- 内置各示例机位周边的局部地图与颐和园步行路线快照。演示逐段预览不跟踪实际行走位置，真实导航需联网。离线地图以外仍可使用经纬度和外部导航。
+- 内置各示例机位周边的局部地图与颐和园步行路线快照。演示逐段预览不跟踪实际行走位置，真实导航需联网。示例地图以外仍可使用经纬度和外部导航。
 
 ## 本地开发
 
-在本目录运行 npm ci 和 npm run dev，访问 http://127.0.0.1:5175/ 。相机和定位需要 HTTPS 或 localhost。运行 npm run build 将 src/ 构建成单文件 dist/index.html 并同步至根目录 index.html。运行 npm test 在 Chrome 中用模拟媒体源检查独立网页。开发服务器也可用 DEMO=http://127.0.0.1:5175/ npm test 验证。
+在本目录运行 npm ci 和 npm run dev，访问 http://127.0.0.1:5175/ 。相机和定位需要 HTTPS 或 localhost。运行 npm run build 会更新 index.html 和 dist/assets/，发布时需同时更新。运行 npm test 在 Chrome 中用模拟媒体源检查构建结果。开发服务器也可用 DEMO=http://127.0.0.1:5175/ npm test 验证。
 
 已内置 Roboto Flex 及 Material Symbols Rounded 子集。新增图标后可执行 uv run --no-project --with fonttools --with brotli python subset.py 重新生成子集。
 

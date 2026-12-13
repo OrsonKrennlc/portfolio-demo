@@ -107,7 +107,12 @@ function Home() {
   return (
     <div className="home">
       <div className="hero">
-        <img src={photo(g)} data-photo={g.photo ? undefined : g.key} alt={titleOf(g, L)} />
+        <img
+          fetchPriority="high"
+          src={photo(g)}
+          data-photo={g.photo ? undefined : g.key}
+          alt={titleOf(g, L)}
+        />
         <div className="shade" />
         <div className="today">
           <h1>{L('Today', '今天')}</h1>

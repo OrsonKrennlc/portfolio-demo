@@ -1,6 +1,6 @@
 # LensPal AR
 
-一款面向相机新手的中英文网页原型。直接打开本目录的 index.html 即可使用内置示例，页面使用 Android 手机边框。相机档案、答题记录、拍摄任务、贴纸和养护检查保存在当前浏览器。
+一款面向相机新手的中英文网页原型。通过 GitHub Pages 打开本目录即可使用内置示例，页面使用 Android 手机边框。相机档案、答题记录、拍摄任务、贴纸和养护检查保存在当前浏览器。
 
 ## 体验流程
 
@@ -17,7 +17,7 @@
 
 ## 开发
 
-在本目录运行 npm ci，再运行 npm run dev。预览地址为 http://127.0.0.1:5174/ 。运行 npm run build 后，Vite 会将独立网页写到 dist/index.html 和项目根目录的 index.html。编辑 src/ 下的源码，根目录 index.html 是构建产物。npm test 在独立的 Chrome 会话中使用模拟视频源验证交互。项目已内置所需的 Material Symbols 字体子集。如增加新图标，可用带 fonttools 和 brotli 的 Python 环境运行 subset.py。
+在本目录运行 npm ci，再运行 npm run dev。预览地址为 http://127.0.0.1:5174/ 。运行 npm run build 后，Vite 会生成 index.html 和 dist/assets/，发布时需同时更新。编辑 src/ 下的源码，根目录 index.html 是构建产物。npm test 在独立的 Chrome 会话中使用模拟视频源验证交互。项目已内置所需的 Material Symbols 字体子集。如增加新图标，可用带 fonttools 和 brotli 的 Python 环境运行 subset.py。
 
 ## 素材
 

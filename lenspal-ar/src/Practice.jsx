@@ -1,9 +1,9 @@
 import React, { useState, useMemo } from 'react'
 import { Icon, Circle } from './Page'
-import portrait from './assets/portrait.jpg'
-import coffee from './assets/coffee.jpg'
-import night from './assets/night.jpg'
-import action from './assets/action.jpg'
+import portrait from './assets/portrait.jpg?photo'
+import coffee from './assets/coffee.jpg?photo'
+import night from './assets/night.jpg?photo'
+import action from './assets/action.jpg?photo'
 const images = [portrait, night, action, coffee]
 const choices = [
   [1.4, 2, 2.8, 4, 5.6, 8, 11, 16],

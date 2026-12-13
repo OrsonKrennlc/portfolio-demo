@@ -1,6 +1,6 @@
 import React, { useContext, createContext } from 'react'
 import lakePath from './assets/route.json'
-const images = import.meta.glob('./assets/*.jpg', { eager: true, import: 'default' })
+const images = import.meta.glob('./assets/*.jpg', { query: '?photo', eager: true, import: 'default' })
 export const pics = Object.fromEntries(
   Object.entries(images).map(([s, url]) => [s.split('/').pop().split('.')[0], url]),
 )

@@ -1,6 +1,6 @@
 # Pocket Pack
 
-支持中英文的摄影装包交互原型。双击 dist/index.html 即可在启用 WebGL 2 的现代浏览器中离线使用。浏览器会在本地保存数据，文件版和开发服务器版的记录相互独立。
+支持中英文的摄影装包交互原型。通过 GitHub Pages 打开即可使用，三维模型需要 WebGL 2。浏览器会在本地保存数据。
 
 ## 建议演示路径
 
@@ -16,6 +16,6 @@
 
 ## 开发
 
-使用 Node 24、npm 和本机 Chrome 测试。使用 npm ci 安装依赖，npm run dev 仅监听 127.0.0.1，npm run build 输出单文件，npm test 对构建结果执行浏览器回归测试。开发时使用的 WebGL 场景、交互界面和规划规则分别在 src/Scene.jsx 与 src/model.js、src/main.jsx、src/plan.js。材质和几何体由程序生成。图标来自 Material Symbols Rounded，已内置子集。更改图标名后可以用装有 fonttools 和 brotli 的 Python 环境运行 subset.py 重新生成子集。
+使用 Node 24、npm 和本机 Chrome 测试。使用 npm ci 安装依赖，npm run dev 仅监听 127.0.0.1，npm run build 更新本目录与站点根目录的 index.html 及本目录的 dist/assets/，npm test 对构建结果执行浏览器回归测试。开发时使用的 WebGL 场景、交互界面和规划规则分别在 src/Scene.jsx 与 src/model.js、src/main.jsx、src/plan.js。材质和几何体由程序生成。图标来自 Material Symbols Rounded，已内置子集。更改图标名后可以用装有 fonttools 和 brotli 的 Python 环境运行 subset.py 重新生成子集。
 
 [Android Mobile](https://developer.android.com/design/ui/mobile) · [Material Components](https://developer.android.com/design/ui/mobile/guides/components/material-overview) · [Figma 功能参考](https://www.figma.com/design/Ef8xIfDvVTWte366Hip5rt/?node-id=3280-10)

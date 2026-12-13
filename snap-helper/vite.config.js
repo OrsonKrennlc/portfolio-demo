@@ -1,23 +1,14 @@
-import { readFileSync, copyFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { viteSingleFile } from 'vite-plugin-singlefile'
-export default defineConfig({
-  plugins: [
-    react(),
-    viteSingleFile(),
-    {
-      name: 'include-third-party-notices',
-      writeBundle() {
-        copyFileSync('dist/index.html', 'index.html')
-      },
-      transformIndexHtml(html) {
-        const notes = readFileSync('THIRD-PARTY-NOTICES.txt', 'utf8')
-        return html.replace('</html>', () => '<!--\n' + notes.replaceAll('-->', '-- >') + '\n-->\n</html>')
-      },
-    },
-  ],
-  root: 'src',
-  server: { host: '127.0.0.1', port: 5175 },
-  build: { outDir: '../dist', emptyOutDir: true, reportCompressedSize: false },
-})
+import { demo } from '../shared/pages.mjs'
+import sharp from 'sharp'
+
+export default defineConfig(
+  demo({
+    react,
+    color: '#2456d5',
+    port: 5175,
+    sharp,
+    maps: ['src/assets/bay.json', 'src/assets/atlas.json'],
+  }),
+)

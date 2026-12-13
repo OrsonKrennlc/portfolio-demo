@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Stage, Icon, Circle } from './Page'
-import { Scene, Thumb } from './Scene'
 import { initial, stock, bags, measure, places, needs, linked, suggest, options } from './plan'
 import './style.css'
 
@@ -42,7 +41,32 @@ function Button({ children, icon, click, disabled, cls = '' }) {
   )
 }
 const pct = (a, b) => Math.round((a / b) * 100)
+function LoadingScene({ cn }) {
+  return (
+    <div className="modelStatus" role="status">
+      {cn ? '正在载入三维背包…' : 'Loading 3D backpack…'}
+    </div>
+  )
+}
+function MissingScene({ cn }) {
+  return (
+    <button className="modelStatus" onClick={() => location.reload()}>
+      {cn ? '三维模型载入失败，重新加载页面' : '3D unavailable · Reload page'}
+    </button>
+  )
+}
+function Placeholder({ bag }) {
+  return (
+    <span className="thumb placeholder">
+      <Icon name={bag ? 'backpack' : 'photo_camera'} />
+    </span>
+  )
+}
 function App() {
+  const [{ Scene, Thumb }, setScene] = useState({ Scene: LoadingScene, Thumb: Placeholder })
+  useEffect(() => {
+    import('./Scene').then(setScene, () => setScene({ Scene: MissingScene, Thumb: Placeholder }))
+  }, [])
   const [db, save] = useState(read),
     [page, setPage] = useState(0),
     [sheet, show] = useState(''),
@@ -79,12 +103,7 @@ function App() {
   const loc = (n) => places[n]?.[cn ? 4 : 3] || L('Outside · no slot', '包外 · 无空位')
   const inBag = (k) => t.gear.includes(k)
   const ready = (k) => t.confirmed.includes(k)
-  const weather = [
-    L('Sunny', '晴天'),
-    L('Light rain', '小雨'),
-    L('Cloudy', '多云'),
-    L('Heavy rain', '大雨'),
-  ]
+  const weather = [L('Sunny', '晴天'), L('Light rain', '小雨'), L('Cloudy', '多云'), L('Heavy rain', '大雨')]
   const goals = [L('Street', '街拍'), L('Landscape', '风光'), L('Portrait', '人像'), L('Night', '夜景')]
   const previewTitle = [L('My pack', '背包'), L('Gear', '器材'), L('Bags', '选包'), L('Ready', '检查')]
   const msg = (s) => {
@@ -279,10 +298,12 @@ function App() {
           }}
         />
       )}
-      <span className="rotate">
-        <Icon name="360" />
-        {L('Drag to rotate', '拖动旋转')}
-      </span>
+      {Scene !== LoadingScene && Scene !== MissingScene && (
+        <span className="rotate">
+          <Icon name="360" />
+          {L('Drag to rotate', '拖动旋转')}
+        </span>
+      )}
     </div>
   )
   function checklist(i) {

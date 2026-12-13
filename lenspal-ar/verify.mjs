@@ -1,6 +1,7 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
-import { pathToFileURL } from 'node:url'
+import { preview } from 'vite'
+import { previewUrl } from '../shared/preview.mjs'
 import { track } from './src/tracking.js'
 const mono = new Uint8Array(100 * 100)
 for (let i = 0; i < mono.length; i++) mono[i] = Math.floor((Math.sin(i * 74.31) + 1) * 125)
@@ -62,7 +63,7 @@ async function checkTargets(selector, count) {
   }
 }
 try {
-  await p.goto(process.env.DEMO || pathToFileURL('index.html').href)
+  await p.goto(await previewUrl(preview))
   await p.evaluate(() => document.fonts.ready)
   await p.waitForTimeout(380)
   await p.screenshot({ path: '/private/tmp/lp-preview.png' })

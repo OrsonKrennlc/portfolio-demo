@@ -1,12 +1,11 @@
-# The production entry points below use Vite's self-contained build.
+# Serve the generated entry points and their hashed Vite assets.
 exclude:
-  - pocket-pack/index.html
-  - pocket-pack/src
-  - pocket-pack/node_modules
-  - pocket-pack/package.json
-  - pocket-pack/package-lock.json
-  - pocket-pack/shot.mjs
-  - pocket-pack/verify.mjs
-  - pocket-pack/subset.py
-  - pocket-pack/vite.config.js
-  - pocket-pack/README.md
+  - shared
+  - "*/src"
+  - "*/node_modules"
+  - "*/package*.json"
+  - "*/dist/screens"
+  - "*/vite.config.js"
+  - "*/README.md"
+  - "*/subset.py"
+  - "*/*.mjs"

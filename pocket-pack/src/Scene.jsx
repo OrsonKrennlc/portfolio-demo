@@ -57,15 +57,45 @@ function preview(type, bag) {
   dispose()
   return url
 }
+// Each preview needs a WebGL render and a canvas readback. Spread uncached
+// items across frames so they don't hold up the first draw of the backpack.
+const pending = new Set()
+function nextPreview() {
+  const job = pending.values().next().value
+  if (!job) return
+  pending.delete(job)
+  job()
+  if (pending.size) requestAnimationFrame(nextPreview)
+}
 export function Thumb({ item, bag }) {
-  let src
-  try {
-    src = preview(item?.type || 'bag', bag)
-  } catch {}
+  const type = item?.type || 'bag'
+  const key = type + bag?.l
+  const [, refresh] = useState(0)
+  useEffect(() => {
+    if (previews.has(key)) return
+    function render() {
+      try {
+        preview(type, bag)
+        refresh((v) => v + 1)
+      } catch {
+        // Keep the icon in browsers without WebGL.
+      }
+    }
+    if (!pending.size) requestAnimationFrame(nextPreview)
+    pending.add(render)
+    return () => {
+      pending.delete(render)
+    }
+  }, [type, key, bag])
+  const src = previews.get(key)
   return src ? (
     <img className="thumb" src={src} alt="" />
   ) : (
-    <i className="mi">{bag ? 'backpack' : 'photo_camera'}</i>
+    <span className="thumb placeholder">
+      <i className="mi" aria-hidden="true">
+        {bag ? 'backpack' : 'photo_camera'}
+      </i>
+    </span>
   )
 }
 const yaw = -0.46,

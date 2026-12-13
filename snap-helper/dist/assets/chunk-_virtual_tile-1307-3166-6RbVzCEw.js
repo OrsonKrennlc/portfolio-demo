@@ -1,0 +1,1 @@
+var e={sea:`M-32 -32L2080 -32L2080 2080L-32 2080L-32 -32Z`};export{e as default};

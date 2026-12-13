@@ -1,0 +1,32 @@
+#launch {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  background: {{background}};
+  color: {{color}};
+  font: 20px system-ui, sans-serif;
+}
+#launch svg { width: 48px; height: 48px }
+#launch span {
+  width: 104px;
+  height: 3px;
+  background: #0001;
+  border-radius: 2px;
+  overflow: hidden;
+}
+#launch span::after {
+  content: '';
+  display: block;
+  width: 44%;
+  height: 100%;
+  background: currentColor;
+  border-radius: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #launch span::after { animation: launch 0.85s ease-in-out infinite alternate }
+}
+@keyframes launch { to { transform: translateX(128%) } }
+#launch a { font-size: 15px; color: inherit }
