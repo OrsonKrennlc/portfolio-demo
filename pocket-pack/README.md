@@ -16,6 +16,6 @@
 
 ## 开发
 
-使用 Node 24、npm 和本机 Chrome 测试。使用 npm ci 安装依赖，npm run dev 仅监听 127.0.0.1，npm run build 更新本目录与站点根目录的 index.html 及本目录的 dist/assets/，npm test 对构建结果执行浏览器回归测试。开发时使用的 WebGL 场景、交互界面和规划规则分别在 src/Scene.jsx 与 src/model.js、src/main.jsx、src/plan.js。材质和几何体由程序生成。图标来自 Material Symbols Rounded，已内置子集。更改图标名后可以用装有 fonttools 和 brotli 的 Python 环境运行 subset.py 重新生成子集。
+使用 Node 24、npm 和本机 Chrome 测试。使用 npm ci 安装依赖，npm run dev 仅监听 127.0.0.1，npm run build 更新本目录的 index.html 和 dist/assets/，站点根目录的导航页独立维护，npm test 对构建结果执行浏览器回归测试。开发时使用的 WebGL 场景、交互界面和规划规则分别在 src/Scene.jsx 与 src/model.js、src/main.jsx、src/plan.js。材质和几何体由程序生成。图标来自 Material Symbols Rounded，已内置子集。更改图标名后可以用装有 fonttools 和 brotli 的 Python 环境运行 subset.py 重新生成子集。
 
 [Android Mobile](https://developer.android.com/design/ui/mobile) · [Material Components](https://developer.android.com/design/ui/mobile/guides/components/material-overview) · [Figma 功能参考](https://www.figma.com/design/Ef8xIfDvVTWte366Hip5rt/?node-id=3280-10)

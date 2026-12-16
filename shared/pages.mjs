@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
 
 // All URLs, including those emitted inside chunks, must work under a Pages project prefix.
-export function demo({ react, port, color, iconFile = 'favicon.svg', sharp, maps = [], home = false }) {
+export function demo({ react, port, color, iconFile = 'favicon.svg', sharp, maps = [] }) {
   return {
     root: 'src',
     base: './',
@@ -56,7 +56,6 @@ export function demo({ react, port, color, iconFile = 'favicon.svg', sharp, maps
         writeBundle() {
           const html = readFileSync('dist/index.html', 'utf8')
           writeFileSync('index.html', html.replaceAll('./assets/', './dist/assets/'))
-          if (home) writeFileSync('../index.html', html.replaceAll('./assets/', './pocket-pack/dist/assets/'))
         },
       },
     ],

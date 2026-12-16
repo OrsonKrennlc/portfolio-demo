@@ -1,0 +1,11 @@
+<svg viewBox="-25 -25 50 50" fill="#6742d3" xmlns="http://www.w3.org/2000/svg">
+  <path transform="rotate(0)" d="M-6.5 -7.5L-16 -17 Q-2 -29 9 -21L-2.5 -7.5Z" />
+  <path transform="rotate(45)" d="M-6.5 -7.5L-16 -17 Q-2 -29 9 -21L-2.5 -7.5Z" />
+  <path transform="rotate(90)" d="M-6.5 -7.5L-16 -17 Q-2 -29 9 -21L-2.5 -7.5Z" />
+  <path transform="rotate(135)" d="M-6.5 -7.5L-16 -17 Q-2 -29 9 -21L-2.5 -7.5Z" />
+  <path transform="rotate(180)" d="M-6.5 -7.5L-16 -17 Q-2 -29 9 -21L-2.5 -7.5Z" />
+  <path transform="rotate(225)" d="M-6.5 -7.5L-16 -17 Q-2 -29 9 -21L-2.5 -7.5Z" />
+  <path transform="rotate(270)" d="M-6.5 -7.5L-16 -17 Q-2 -29 9 -21L-2.5 -7.5Z" />
+  <path transform="rotate(315)" d="M-6.5 -7.5L-16 -17 Q-2 -29 9 -21L-2.5 -7.5Z" />
+  <circle r="4.6" />
+</svg>
